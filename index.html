@@ -14,8 +14,8 @@ section{padding:90px 5vw}h2{font-family:'Playfair Display',Georgia,serif;font-si
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}.step{border-top:1px solid #a9824b;padding-top:20px}
 .loc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}.loc div{background:#ffffff;padding:28px;border-radius:20px}.soon{color:#a9824b;letter-spacing:.25em;font-size:12px}
 footer{padding:50px 5vw;border-top:1px solid #a9824b44;color:#6f6252}
-dialog{border:0;border-radius:26px;padding:0;max-width:520px;width:92vw;background:#ffffff;color:#211a13}dialog::backdrop{background:#000a}
-form{padding:34px}label{display:block;margin:16px 0 6px}input,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #a9824b66;background:transparent;color:#211a13}
+dialog{border:0;border-radius:26px;padding:0;max-width:520px;width:92vw;max-height:92vh;overflow:auto;background:#ffffff;color:#211a13}dialog::backdrop{background:#000a}
+form{padding:34px}label{display:block;margin:16px 0 6px}input,textarea,select{width:100%;padding:14px;border-radius:12px;border:1px solid #a9824b66;background:transparent;color:#211a13}
 .sample{position:fixed;right:16px;bottom:16px;background:#a9824b;color:#111;padding:10px 16px;border-radius:999px;font-weight:700;z-index:9}
 
 /* Mosaic of Sample 3 picture: small squares, gaps, staggered - not one straight picture */
@@ -26,7 +26,7 @@ form{padding:34px}label{display:block;margin:16px 0 6px}input,textarea{width:100
 .tile:nth-child(3n){border-radius:50% 16px 16px 16px}
 .tile:nth-child(4n){border-radius:16px 16px 50% 16px}
 .mosaic-label{position:absolute;right:4vw;top:calc(104px + min(40vw,560px)*.86);z-index:3;color:#fff;letter-spacing:.35em;font-size:11px;text-shadow:0 2px 12px #000}
-.hero .eyebrow{color:#fff;font-weight:700;-webkit-text-stroke:1px #000;text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,0 2px 10px #000c}
+.hero .eyebrow{color:#f0c979;font-size:14px;font-weight:700;-webkit-text-stroke:.6px #000;text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,0 2px 10px #000c}
 nav{background:linear-gradient(#000a,transparent);backdrop-filter:blur(2px)}
 .card{box-shadow:0 18px 45px #8a6a3d18}
 @media(max-width:820px){.hero{align-items:start;padding-top:110px}.hero-copy{max-width:100%}.mosaic{position:relative;right:auto;top:auto;width:100%;margin-top:34px;gap:8px}.hero{flex-direction:column;justify-content:flex-start}.mosaic-label{display:none}nav div{display:none}}
@@ -62,6 +62,12 @@ nav{background:linear-gradient(#000a,transparent);backdrop-filter:blur(2px)}
 <label>Phone number</label><input id="phone" required type="tel" autocomplete="tel">
 <label>Shipping address</label><input id="address" required autocomplete="street-address" placeholder="Street, city, province/state, postal/ZIP code, country">
 <label>Product you saw / are interested in</label><input id="product" required>
+<label>Have you tried this product before?</label><select id="tried" required><option value="">Choose…</option><option>Yes</option><option>No</option></select>
+<label>If yes, where did you try / buy it?</label><input id="where" placeholder="Store, city, or online">
+<label>What price were you asked / did you pay?</label><input id="price" placeholder="e.g. $450">
+<label style="display:flex;gap:10px;align-items:flex-start"><input id="refill" type="checkbox" style="width:auto;margin-top:4px"> <span><b>This is a refill</b> — same product again. Upload your receipt and we will match the exact same price.</span></label>
+<label>Upload receipt (for refill — exact same price)</label><input id="receipt" type="file" accept="image/*,.pdf">
+<p class="sub" style="font-size:13px">When your email opens, please attach this same receipt file before sending, so we can match your exact price.</p>
 <label>Message (optional)</label><textarea id="msg" rows="3"></textarea>
 <p><button type="submit">Send Order Request</button> <button type="button" onclick="dlg.close()">Close</button></p></form></dialog>
 <script>
@@ -69,7 +75,9 @@ const dlg=document.getElementById('dlg');
 function openOrder(p){document.getElementById('product').value=p;dlg.showModal()}
 document.getElementById('f').onsubmit=e=>{e.preventDefault();
 const n=name.value,ph=phone.value,ad=address.value,pr=product.value,m=msg.value;
-location.href='mailto:Office@kay-group.net?subject='+encodeURIComponent('Order request: '+pr)+'&body='+encodeURIComponent('Full name: '+n+'\nPhone: '+ph+'\nShipping address: '+ad+'\nProduct interested in: '+pr+'\nMessage: '+m+'\n\nPlease reply with the price. If I accept, please send me a payment link.')};
+const tr=tried.value,wh=where.value,pa=price.value,rf=refill.checked?'YES — refill, match exact same price from receipt':'No';
+const rc=receipt.files.length?receipt.files[0].name+' (ATTACH THIS FILE to this email)':'none';
+location.href='mailto:Office@kay-group.net?subject='+encodeURIComponent((refill.checked?'Refill order: ':'Order request: ')+pr)+'&body='+encodeURIComponent('Full name: '+n+'\nPhone: '+ph+'\nShipping address: '+ad+'\nProduct interested in: '+pr+'\nTried before: '+tr+'\nWhere: '+wh+'\nPrice asked / paid: '+pa+'\nRefill: '+rf+'\nReceipt file: '+rc+'\nMessage: '+m+'\n\nPlease reply with the price. If I accept, please send me a payment link.')};
 
 // Build mosaic: 5 x 4 small squares of Sample 3 picture, spaced + staggered
 (function(){const m=document.getElementById('mosaic');const cols=5,rows=4;
