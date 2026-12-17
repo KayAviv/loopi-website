@@ -62,6 +62,7 @@ nav{background:linear-gradient(#000a,transparent);backdrop-filter:blur(2px)}
 <label>Phone number</label><input id="phone" required type="tel" autocomplete="tel">
 <label>Shipping address</label><input id="address" required autocomplete="street-address" placeholder="Street, city, province/state, postal/ZIP code, country">
 <label>Product you saw / are interested in</label><input id="product" required>
+<label>Salesperson who showed you (optional)</label><input id="salesperson" autocomplete="off" placeholder="Name of the salesperson">
 <label>Have you tried this product before?</label><select id="tried" required><option value="">Choose…</option><option>Yes</option><option>No</option></select>
 <label>If yes, where did you try / buy it?</label><input id="where" placeholder="Store, city, or online">
 <label>What price were you asked / did you pay?</label><input id="price" placeholder="e.g. $450">
@@ -74,10 +75,10 @@ nav{background:linear-gradient(#000a,transparent);backdrop-filter:blur(2px)}
 const dlg=document.getElementById('dlg');
 function openOrder(p){document.getElementById('product').value=p;dlg.showModal()}
 document.getElementById('f').onsubmit=e=>{e.preventDefault();
-const n=name.value,ph=phone.value,ad=address.value,pr=product.value,m=msg.value;
+const n=name.value,ph=phone.value,ad=address.value,pr=product.value,m=msg.value,sp=document.getElementById('salesperson').value;
 const tr=tried.value,wh=where.value,pa=price.value,rf=refill.checked?'YES — refill, match exact same price from receipt':'No';
 const rc=receipt.files.length?receipt.files[0].name+' (ATTACH THIS FILE to this email)':'none';
-location.href='mailto:Office@kay-group.net?subject='+encodeURIComponent((refill.checked?'Refill order: ':'Order request: ')+pr)+'&body='+encodeURIComponent('Full name: '+n+'\nPhone: '+ph+'\nShipping address: '+ad+'\nProduct interested in: '+pr+'\nTried before: '+tr+'\nWhere: '+wh+'\nPrice asked / paid: '+pa+'\nRefill: '+rf+'\nReceipt file: '+rc+'\nMessage: '+m+'\n\nPlease reply with the price. If I accept, please send me a payment link.')};
+location.href='mailto:Office@kay-group.net?subject='+encodeURIComponent((refill.checked?'Refill order: ':'Order request: ')+pr)+'&body='+encodeURIComponent('Full name: '+n+'\nPhone: '+ph+'\nShipping address: '+ad+'\nProduct interested in: '+pr+'\nSalesperson who showed me: '+(sp||'(not given)')+'\nTried before: '+tr+'\nWhere: '+wh+'\nPrice asked / paid: '+pa+'\nRefill: '+rf+'\nReceipt file: '+rc+'\nMessage: '+m+'\n\nPlease reply with the price. If I accept, please send me a payment link.')};
 
 // Build mosaic: 5 x 4 small squares of Sample 3 picture, spaced + staggered
 (function(){const m=document.getElementById('mosaic');const cols=5,rows=4;
